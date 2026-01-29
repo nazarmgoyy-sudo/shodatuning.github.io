@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBD Stage 5 | Киберпанк Тюнинг | Шкода/Фольксваген</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --secondary: #4b0082;
+            --accent: #00ffff;
+            --dark: #0a0a0a;
+            --neon-glow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2a 50%, #0a0a0a 100%);
+            color: #e0e0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Киберискры и частицы */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: pulse 20s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Главный контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Хедер с неоновым эффектом */
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding: 30px 0;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: scanline 3s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-align: center;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: var(--neon-glow);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 0 0 5px var(--accent);
+        }
+
+        /* Контакты в хедере */
+        .header-contacts {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: rgba(138, 43, 226, 0.2);
+            border-radius: 5px;
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(138, 43, 226, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+        }
+
+        .contact-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Навигация */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .nav-item {
+            background: rgba(20, 20, 40, 0.8);
+            border: 1px solid var(--primary);
+            padding: 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(138, 43, 226, 0.5);
+            border-color: var(--accent);
+        }
+
+        .nav-item::before {
+            content: '>';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .nav-item:hover::before {
+            opacity: 1;
+        }
+
+        .nav-title {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Основной контент */
+        .content-section {
+            background: rgba(10, 10, 20, 0.9);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 40px 0;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+            position: relative;
+        }
+
+        li::before {
+            content: '■';
+            color: var(--accent);
+            position: absolute;
+            left: -15px;
+            font-size: 0.8rem;
+        }
+
+        /* Автомобильные карточки */
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .car-card {
+            background: linear-gradient(145deg, rgba(20, 20, 40, 0.9), rgba(10, 10, 25, 0.9));
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.3);
+            border-color: var(--accent);
+        }
+
+        .car-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .car-title {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .car-icon {
+            font-size: 2rem;
+        }
+
+        .car-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .spec-label {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Инфографика */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .spec-card {
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .spec-card:hover {
+            background: rgba(0, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .spec-value {
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+            text-shadow: 0 0 5px var(--accent);
+        }
+
+        /* Предупреждения */
+        .warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .warning::before {
+            content: '⚠️';
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            font-size: 1.5rem;
+        }
+
+        .warning-content {
+            margin-left: 40px;
+        }
+
+        /* Терминальный стиль для кода */
+        .terminal {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .terminal::before {
+            content: 'OBD2_PROTOCOL';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--dark);
+            color: var(--accent);
+            padding: 0 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Контакты секция */
+        .contacts-section {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(0, 255, 255, 0.05));
+            border: 1px solid rgba(138, 43, 226, 0.5);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .contact-card {
+            background: rgba(20, 20, 40, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.2);
+        }
+
+        .contact-icon-large {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            color: white;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(138, 43, 226, 0.3);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .glitch {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            animation: glitch-1 2s infinite linear alternate-reverse;
+            color: #ff00ff;
+            z-index: -1;
+        }
+
+        .glitch::after {
+            animation: glitch-2 3s infinite linear alternate-reverse;
+            color: #00ffff;
+            z-index: -2;
+        }
+
+        @keyframes glitch-1 {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            .container { padding: 10px; }
+            .content-section { padding: 20px; }
+            .nav-grid { grid-template-columns: 1fr; }
+            .cars-grid { grid-template-columns: 1fr; }
+            .header-contacts { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Хедер -->
+        <header>
+            <h1 class="glitch" data-text="SHODA TUNING">SHODA TUNING</h1>
+            <div class="subtitle">OBD STAGE 5 | КИБЕРПАНК ТЮНИНГ ШКОДА/ФОЛЬКСВАГЕН</div>
+            
+            <div class="header-contacts">
+                <div class="contact-item">
+                    <span class="contact-icon">📱</span>
+                    <span>+7 (995) 271-69-63</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>shodatuninga@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">⚡</span>
+                    <span>Stage 5 Проекты</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <div class="nav-grid">
+            <div class="nav-item" onclick="scrollToSection('obd')">
+                <div class="nav-title">📡 OBD-СИСТЕМЫ</div>
+                <p>Диагностика VAG группы</p>
+            </div>
+            <div class="nav-item" onclick="scrollToSection('stage5')">
+                <div class="nav-title">⚡ STAGE 5</div>
+                <p>Максимальный тюнинг</p>
+            </div>
+            <div class="nav-item" onclick="scrollToSection('cars')">
+                <div class="nav-title">🚗 МОДЕЛИ</div>
+                <p>Шкода/Фольксваген</p>
+            </div>
+            <div class="nav-item" onclick="scrollToSection('contacts')">
+                <div class="nav-title">📞 КОНТАКТЫ</div>
+                <p>Связь и консультации</p>
+            </div>
+        </div>
+
+        <!-- Основной контент -->
+        <section id="obd" class="content-section">
+            <h2>🖥️ OBD-СИСТЕМЫ VAG ГРУППЫ</h2>
+            
+            <h3>📊 Особенности диагностики VAG</h3>
+            <p><strong>Volkswagen Audi Group</strong> использует продвинутые системы диагностики. Для глубокого тюнинга требуется доступ через VAG-COM (VCDS) или ODIS Engineering.</p>
+            
+            <div class="terminal">
+                > CONNECTING TO VAG ECU...<br>
+                > USING: VCDS 22.10.0<br>
+                > READING IMMOBILIZER...<br>
+                > ADAPTATION CHANNELS ACCESSED<br>
+                > TUNING MODE: ENGINEERING<br>
+                > SECURITY ACCESS: 20103 [GRANTED]<br>
+                > READY FOR FLASHING
+            </div>
+            
+            <h3>🔌 Протоколы VAG:</h3>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <div class="spec-title">UDS (Unified Diagnostic Services)</div>
+                    <div class="spec-value">CAN 500kbps</div>
+                    <p>Современные модели с 2015 года</p>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">KWP2000</div>
+                    <div class="spec-value">ISO 14230</div>
+                    <p>Модели 2005-2015 годов</p>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">VAG-COM</div>
+                    <div class="spec-value">409.1 Kbaud</div>
+                    <p>Проприетарный протокол VAG</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cars" class="content-section">
+            <h2>🚗 МОДЕЛИ ДЛЯ STAGE 5 ТЮНИНГА</h2>
+            
+            <div class="cars-grid">
+                <!-- Шкода Октавия -->
+                <div class="car-card">
+                    <div class="car-badge">TOP TUNING</div>
+                    <div class="car-title">
+                        <span class="car-icon">🚘</span>
+                        ŠKODA OCTAVIA
+                    </div>
+                    <p><strong>Платформа:</strong> MQB A2<br>
+                    <strong>Двигатели:</strong> 1.8 TSI, 2.0 TSI</p>
+                    
+                    <div class="car-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 1</div>
+                            <div class="spec-value">250-280 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 2</div>
+                            <div class="spec-value">320-350 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 3</div>
+                            <div class="spec-value">400-450 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 5</div>
+                            <div class="spec-value">550+ л.с.</div>
+                        </div>
+                    </div>
+                    
+                    <h4>🔥 Stage 5 Модификации:</h4>
+                    <ul>
+                        <li>Турбина IS38 или Garrett GTX</li>
+                        <li>Усиленные поршни/шатуны</li>
+                        <li>Топливный насос HPFP</li>
+                        <li>Интеркулер увеличенный</li>
+                        <li>Кастомное ПО с удалением EGR/DPF</li>
+                    </ul>
+                </div>
+
+                <!-- Шкода Рапид -->
+                <div class="car-card">
+                    <div class="car-badge">BUDGET BUILD</div>
+                    <div class="car-title">
+                        <span class="car-icon">🚗</span>
+                        ŠKODA RAPID
+                    </div>
+                    <p><strong>Платформа:</strong> PQ25<br>
+                    <strong>Двигатели:</strong> 1.4 TSI, 1.6 MPI</p>
+                    
+                    <div class="car-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 1</div>
+                            <div class="spec-value">150-180 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 2</div>
+                            <div class="spec-value">200-220 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 3</div>
+                            <div class="spec-value">250-280 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 5</div>
+                            <div class="spec-value">350+ л.с.</div>
+                        </div>
+                    </div>
+                    
+                    <h4>🔥 Stage 5 Особенности:</h4>
+                    <ul>
+                        <li>Замена КПП на 6-ступенчатую</li>
+                        <li>Турбина от 1.8 TSI</li>
+                        <li>Усиление подвески</li>
+                        <li>Полная замена выхлопа</li>
+                        <li>Установка LSD дифференциала</li>
+                    </ul>
+                </div>
+
+                <!-- Фольксваген Поло -->
+                <div class="car-card">
+                    <div class="car-badge">DRAG BUILD</div>
+                    <div class="car-title">
+                        <span class="car-icon">🏎️</span>
+                        VW POLO
+                    </div>
+                    <p><strong>Платформа:</strong> PQ25<br>
+                    <strong>Двигатели:</strong> 1.4 TSI, 1.6 TDI</p>
+                    
+                    <div class="car-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 1</div>
+                            <div class="spec-value">140-160 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 2</div>
+                            <div class="spec-value">180-200 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 3</div>
+                            <div class="spec-value">250-280 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 5</div>
+                            <div class="spec-value">400+ л.с.</div>
+                        </div>
+                    </div>
+                    
+                    <h4>🔥 Stage 5 Драг-версия:</h4>
+                    <ul>
+                        <li>Полный вес: 1100 кг</li>
+                        <li>Турбина GT28RS</li>
+                        <li>Задний привод (конверсия)</li>
+                        <li>Каркас безопасности</li>
+                        <li>Закись азота 100hp shot</li>
+                    </ul>
+                </div>
+
+                <!-- Фольксваген Пассат -->
+                <div class="car-card">
+                    <div class="car-badge">PREMIUM</div>
+                    <div class="car-title">
+                        <span class="car-icon">🚙</span>
+                        VW PASSAT
+                    </div>
+                    <p><strong>Платформа:</strong> MQB B<br>
+                    <strong>Двигатели:</strong> 2.0 TSI, 2.0 TDI</p>
+                    
+                    <div class="car-specs">
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 1</div>
+                            <div class="spec-value">280-310 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 2</div>
+                            <div class="spec-value">350-380 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 3</div>
+                            <div class="spec-value">450-500 л.с.</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stage 5</div>
+                            <div class="spec-value">600+ л.с.</div>
+                        </div>
+                    </div>
+                    
+                    <h4>🔥 Stage 5 Премиум:</h4>
+                    <ul>
+                        <li>Битурбо система</li>
+                        <li>Полный привод 4Motion</li>
+                        <li>Карбоновые элементы кузова</li>
+                        <li>Адаптивная подвеска с понижением</li>
+                        <li>Керамическое сцепление</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="stage5" class="content-section">
+            <h2>⚡ STAGE 5 ДЛЯ VAG: ТЕХНОЛОГИИ</h2>
+            
+            <h3>🚀 Особенности тюнинга VAG группы</h3>
+            <p>VAG автомобили имеют сложные системы защиты и адаптации. Stage 5 требует:</p>
+            
+            <div class="terminal">
+                > VAG SECURITY ANALYSIS...<br>
+                > IMMOBILIZER: DEFEATED<br>
+                > SFD (SERVICE FACILITY DEPENDENT): UNLOCKED<br>
+                > ENGINEERING FLASH: ENABLED<br>
+                > WRITE CYCLES: UNLIMITED<br>
+                > DIAGNOSTIC SESSION: EXTENDED<br>
+                > READY FOR CUSTOM MAP
+            </div>
+            
+            <h3>🔧 Компоненты Stage 5 для VAG:</h3>
+            <div class="specs-grid">
+                <div class="spec-card">
+                    <div class="spec-title">ECU Модификации</div>
+                    <div class="spec-value">MED17 / SIMOS</div>
+                    <p>Чип-тюнинг, удаление ограничений</p>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">Турбо системы</div>
+                    <div class="spec-value">IS38 / Garrett</div>
+                    <p>Апгрейд турбин для VAG двигателей</p>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">Топливные системы</div>
+                    <div class="spec-value">LPFP + HPFP</div>
+                    <p>Двойные насосы, форсунки 1000cc+</p>
+                </div>
+                <div class="spec-card">
+                    <div class="spec-title">Охлаждение</div>
+                    <div class="spec-value">Двойной интеркулер</div>
+                    <p>Маслорадиатор, охлаждение DSG</p>
+                </div>
+            </div>
+            
+            <h3>📊 Стоимость проектов Stage 5:</h3>
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <tr style="background: rgba(138, 43, 226, 0.2);">
+                    <th style="padding: 15px; text-align: left; border: 1px solid rgba(138, 43, 226, 0.5);">Модель</th>
+                    <th style="padding: 15px; text-align: left; border: 1px solid rgba(138, 43, 226, 0.5);">Stage 5 Базовая</th>
+                    <th style="padding: 15px; text-align: left; border: 1px solid rgba(138, 43, 226, 0.5);">Stage 5 Полная</th>
+                    <th style="padding: 15px; text-align: left; border: 1px solid rgba(138, 43, 226, 0.5);">Срок</th>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">Octavia 2.0 TSI</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">450,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">750,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">4-6 недель</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">Rapid 1.4 TSI</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">350,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">550,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">3-5 недель</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">Polo 1.4 TSI</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">400,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">650,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">5-7 недель</td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">Passat 2.0 TSI</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">600,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">900,000 ₽</td>
+                    <td style="padding: 15px; border: 1px solid rgba(138, 43, 226, 0.3);">6-8 недель</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="contacts" class="content-section contacts-section">
+            <h2>📞 КОНТАКТЫ ДЛЯ КОНСУЛЬТАЦИЙ</h2>
+            
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon-large">📱</div>
+                    <h3>ТЕЛЕФОН</h3>
+                    <div class="contact-info">+7 (995) 271-69-63</div>
+                    <p>Консультации по тюнингу<br>Ежедневно 10:00 - 22:00</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon-large">✉️</div>
+                    <h3>EMAIL</h3>
+                    <div class="contact-info">shodatuninga@gmail.com</div>
+                    <p>Технические вопросы<br>Расчеты проектов Stage 5</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon-large">⚡</div>
+                    <h3>ТЕХПОДДЕРЖКА</h3>
+                    <div class="contact-info">Telegram: @shodatuning</div>
+                    <p>Оперативная помощь<br>По прошивкам и настройкам</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon-large">🏁</div>
+                    <h3>СТЕНД</h3>
+                    <div class="contact-info">Москва, САО</div>
+                    <p>Запись на диагностику<br>Диностенд 4x4 1000+ л.с.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <h3>📋 Порядок работы:</h3>
+                <ol style="display: inline-block; text-align: left; margin: 20px 0;">
+                    <li>Консультация по телефону/Telegram</li>
+                    <li>Предварительный расчет Stage 5 проекта</li>
+                    <li>Диагностика автомобиля на стенде</li>
+                    <li>Согласование финального плана тюнинга</li>
+                    <li>Выполнение работ с фото/видео отчетом</li>
+                    <li>Обкатка и финальная настройка на диностенде</li>
+                </ol>
+            </div>
+            
+            <div class="warning">
+                <div class="warning-content">
+                    <h3>⚠️ ГАРАНТИИ И ОБЯЗАТЕЛЬСТВА</h3>
+                    <p>Stage 5 проекты выполняются только после полной диагностики. Мы предоставляем:</p>
+                    <ul>
+                        <li>Гарантия на работы: 6 месяцев</li>
+                        <li>Техническая поддержка 24/7 первые 30 дней</li>
+                        <li>Бесплатная донастройка после обкатки (1000 км)</li>
+                        <li>Все работы документируются</li>
+                        <li>Используем только оригинальные или сертифицированные запчасти</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer>
+            <p>© 2024 SHODA TUNING | OBD STAGE 5 ПРОЕКТЫ ДЛЯ ШКОДА И ФОЛЬКСВАГЕН</p>
+            <div style="margin: 20px 0;">
+                <div style="display: inline-block; margin: 0 15px;">
+                    <strong>Тел:</strong> +7 (995) 271-69-63
+                </div>
+                <div style="display: inline-block; margin: 0 15px;">
+                    <strong>Email:</strong> shodatuninga@gmail.com
+                </div>
+                <div style="display: inline-block; margin: 0 15px;">
+                    <strong>Telegram:</strong> @shodatuning
+                </div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #666;">
+                ⚠️ Stage 5 тюнинг выводит автомобиль из дорожной категории. Требуется опыт управления.<br>
+                Все проекты выполняются профессионально с соблюдением техники безопасности.
+            </p>
+            <p style="margin-top: 20px; color: var(--accent);">
+                VAG TUNING SPECIALISTS | STAGE 5 ENGINEERING<br>
+                STATUS: [ACCEPTING PROJECTS] | QUEUE: [2-3 WEEKS]
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Простая анимация скролла
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Эффект мерцания неонового текста
+        document.addEventListener('DOMContentLoaded', function() {
+            const titles = document.querySelectorAll('h1, h2, h3');
+            
+            setInterval(() => {
+                titles.forEach(title => {
+                    if (Math.random() > 0.7) {
+                        title.style.textShadow = '0 0 20px #ff00ff, 0 0 40px #ff00ff';
+                        setTimeout(() => {
+                            title.style.textShadow = '0 0 10px var(--accent), 0 0 20px var(--accent)';
+                        }, 100);
+                    }
+                });
+            }, 3000);
+
+            // Эффект ввода текста для терминала
+            const terminals = document.querySelectorAll('.terminal');
+            terminals.forEach(term => {
+                const original = term.innerHTML;
+                term.innerHTML = '';
+                let i = 0;
+                
+                function typeWriter() {
+                    if (i < original.length) {
+                        term.innerHTML += original.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 10);
+                    }
+                }
+                
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        typeWriter();
+                        observer.disconnect();
+                    }
+                });
+                observer.observe(term);
+            });
+
+            // Анимация карточек автомобилей
+            const carCards = document.querySelectorAll('.car-card');
+            carCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Случайные "глитч" эффекты
+        setInterval(() => {
+            if (Math.random() > 0.8) {
+                document.body.style.filter = 'hue-rotate(90deg)';
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                }, 50);
+            }
+        }, 5000);
+
+        // Клик по телефону/email
+        document.querySelectorAll('.contact-info, .contact-item').forEach(el => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('click', function(e) {
+                const text = this.textContent || this.querySelector('span:nth-child(2)').textContent;
+                if (text.includes('@')) {
+                    window.location.href = `mailto:${text}`;
+                } else if (text.includes('+7')) {
+                    const phone = text.replace(/\D/g, '');
+                    window.location.href = `tel:${phone}`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
